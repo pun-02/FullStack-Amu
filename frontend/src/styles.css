@@ -1,1 +1,69 @@
-/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --primary-color: #9333EA;
+  --primary-hover: #7E22CE;
+  --primary-light: #F3E8FF;
+
+  --secondary-color: #A855F7;
+  --accent-color: #F0ABFC;
+
+  --background-color: #FAF5FF;
+  --surface-color: #FFFFFF;
+  --sidebar-color: #2E1065;
+
+  --text-primary: #2E1065;
+  --text-secondary: #6B5B7B;
+
+  --border-color: #E9D5FF;
+
+  --success-color: #16A34A;
+  --warning-color: #D97706;
+  --danger-color: #DC2626;
+  --info-color: #7C3AED;
+
+  --card-shadow: 0 4px 16px rgba(88, 28, 135, 0.08);
+}
+
+/* Global page styling */
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Consistent box sizing */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary);
+}
+
+/* Links */
+
+a {
+  color: var(--primary-color);
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* Buttons */
+
+button {
+  font-family: inherit;
+}

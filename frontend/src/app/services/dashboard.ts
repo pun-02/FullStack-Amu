@@ -17,7 +17,6 @@ export class DashboardService {
   ) {}
 
   getVulnerabilityCount(): Observable<any> {
-
     const headers = new HttpHeaders({
       Authorization: this.auth.getBasicAuthHeader()
     });
@@ -27,4 +26,26 @@ export class DashboardService {
       { headers }
     );
   }
+
+  getVulnerabilitiesBySeverity(severity: string): Observable<any> {
+    const headers = new HttpHeaders({
+      Authorization: this.auth.getBasicAuthHeader()
+    });
+
+    return this.http.get(
+      `${this.apiUrl}?page=1&per_page=1&severity=${severity}`,
+      { headers }
+    );
+  }
+
+getResolvedCount(): Observable<any> {
+  const headers = new HttpHeaders({
+    Authorization: this.auth.getBasicAuthHeader()
+  });
+
+  return this.http.get(
+    `${this.apiUrl}?page=1&per_page=1&resolution_status=RESOLVED`,
+    { headers }
+  );
+}
 }

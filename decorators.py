@@ -14,8 +14,14 @@ def jwt_required(f):
         if not auth or not auth.username or not auth.password:
             return jsonify({"error": "Basic authentication is required"}), 401
 
-        username = auth.username.strip().lower()
-        user = users.find_one({"username": username})
+        identifier = auth.username.strip().lower()
+
+        user = users.find_one({
+            "$or": [
+                {"username": identifier},
+                {"email": identifier}
+            ]
+        })
 
         if not user or not bcrypt.checkpw(
             auth.password.encode("utf-8"),

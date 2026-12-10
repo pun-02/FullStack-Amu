@@ -86,6 +86,19 @@ def get_vulnerabilities():
 
         query["cve.vulnStatus"] = status
 
+    # Filter by resolution status
+    resolution_status = request.args.get("resolution_status")
+
+    if resolution_status:
+        resolution_status = resolution_status.strip().upper()
+
+        if resolution_status != "RESOLVED":
+            return jsonify({
+                "error": "resolution_status must be RESOLVED"
+            }), 400
+
+        query["resolution_status"] = "RESOLVED"
+
     # Query MongoDB
     try:
         total = vulnerabilities.count_documents(query)
@@ -253,3 +266,43 @@ def delete_vulnerability(cve_id):
         return jsonify({
             "error": "Unable to delete vulnerability"
         }), 500
+    
+@vulnerabilities_bp.route(
+    "/api/v1/vulnerabilities/<cve_id>/resolve",
+    methods=["PUT"]
+)
+@jwt_required
+def resolve_vulnerability(cve_id):
+    cve_id = cve_id.strip().upper()
+
+    try:
+        result = vulnerabilities.update_one(
+            {"cve.id": cve_id},
+            {
+                "$set": {
+                    "resolution_status": "RESOLVED"
+                }
+            }
+        )
+
+        if result.matched_count == 0:
+            return jsonify({
+                "error": "Vulnerability not found"
+            }), 404
+
+        return jsonify({
+            "message": "Vulnerability marked as resolved",
+            "cve_id": cve_id,
+            "resolution_status": "RESOLVED"
+        }), 200
+
+    except PyMongoError:
+        current_app.logger.exception(
+            "Failed to resolve vulnerability"
+        )
+        return jsonify({
+            "error": "Unable to resolve vulnerability"
+        }), 500
+
+    
+    

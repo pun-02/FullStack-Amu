@@ -1,0 +1,315 @@
+
+.dashboard-container {
+  min-height: 100vh;
+  padding: 32px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      rgba(250, 245, 255, 0.82),
+      rgba(250, 245, 255, 0.82)
+    ),
+    url('/images/cyber-shield.png');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: Arial, sans-serif;
+  color: var(--text-primary);
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.dashboard-eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dashboard-subtitle {
+  margin: 10px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.vulnerability-link {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.vulnerability-link:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+/* Statistics Cards */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--surface-color);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(88, 28, 135, 0.12);
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stat-value {
+  margin: 16px 0 8px;
+  color: var(--text-primary);
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.stat-description,
+.stat-loading {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.error-message {
+  margin: 16px 0 0;
+  color: var(--danger-color);
+  font-size: 13px;
+}
+
+/* Dashboard Sections */
+.dashboard-card,
+.summary-card {
+  padding: 24px;
+  margin-bottom: 24px;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+}
+
+.dashboard-container button {
+  background: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  .stat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(88, 28, 135, 0.22);
+  border-color: var(--primary-color);
+}
+
+.stat-card:active {
+  transform: translateY(-2px);
+}
+}
+
+.dashboard-container button:hover {
+  background: var(--primary-hover);
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .dashboard-container {
+    padding: 20px;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-header h1 {
+    font-size: 26px;
+  }
+
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dashboard Header Actions */
+.dashboard-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* User Profile Badge */
+.user-profile {
+  display: flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #351568;
+  border: 1px solid #6b3fa0;
+  box-shadow: 0 4px 12px rgba(53, 21, 104, 0.18);
+}
+
+.user-profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.user-profile-name {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.user-profile-role {
+  color: #d8b4fe;
+  font-size: 11px;
+}
+/* Dashboard Card Heading */
+.stat-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Total Vulnerabilities Icon */
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #f3e8ff;
+  color: #7e22ce;
+  font-size: 20px;
+}
+
+.stat-card-heading .stat-label {
+  margin: 0;
+}
+/* Individual Dashboard Icon Colours */
+.total-icon {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.critical-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.high-icon {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.resolved-icon {
+  background: #dcfce7;
+  color: #16a34a;
+}
+.severity-chart-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 24px;
+  border-radius: 14px;
+  margin-top: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.severity-chart-card h2 {
+  margin: 0 0 6px;
+  color: #252b45;
+  font-size: 20px;
+}
+
+.severity-chart-card > p {
+  color: #777;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.severity-row {
+  margin-bottom: 18px;
+}
+
+.severity-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: #333;
+  font-size: 14px;
+}
+
+.severity-track {
+  height: 10px;
+  background: #e9edf3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.severity-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.4s ease;
+}
+
+.critical-fill {
+  background: #dc3545;
+}
+
+.high-fill {
+  background: #fd7e14;
+}
+
+.medium-fill {
+  background: #f0ad4e;
+}
+
+.low-fill {
+  background: #28a745;
+}

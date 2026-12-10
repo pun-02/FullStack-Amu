@@ -1,0 +1,32 @@
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="/images/logo.png" alt="CyberShield Logo" class="brand-logo" />
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+      <a routerLink="/dashboard" routerLinkActive="active">
+        <span class="nav-icon">▦</span>
+        Dashboard
+      </a>
+
+      <a routerLink="/vulnerabilities" routerLinkActive="active">
+        <span class="nav-icon">⌕</span>
+        Vulnerabilities
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="logout-button" (click)="logout()" role="button">
+        <span class="nav-icon">↪</span>
+        Logout
+      </a>
+      <p>Vulnerability Management</p>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

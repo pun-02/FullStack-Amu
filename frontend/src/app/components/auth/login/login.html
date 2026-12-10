@@ -1,45 +1,57 @@
 
-<div class="login-container">
-  <div class="login-card">
-    <h1>CyberShield</h1>
-    <h2>Welcome Back</h2>
-    <p class="subtitle">Sign in to your Vulnerability Management System</p>
+<div class="login-page">
 
-    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
-
-      <div class="form-group">
-        <label for="username">Username</label>
-        <input
-          type="text"
-          id="username"
-          name="username"
-          [(ngModel)]="username"
-          placeholder="Enter your username"
-          required
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          name="password"
-          [(ngModel)]="password"
-          placeholder="Enter your password"
-          required
-        />
-      </div>
-
-      <p class="error-message" *ngIf="errorMessage">
-        {{ errorMessage }}
+  <div class="login-container">
+    <div class="login-card">
+      <img src="/images/logo.png" alt="CyberShield Logo" class="auth-logo" />
+      <h2>Welcome Back</h2>
+      <p class="subtitle">
+        Sign in to your Vulnerability Management System
       </p>
 
-      <button type="submit" [disabled]="isLoading">
-        {{ isLoading ? 'Signing in...' : 'Sign In' }}
-      </button>
+      <form (ngSubmit)="onLogin()" #loginForm="ngForm">
 
-    </form>
+        <div class="form-group">
+          <label for="username">Email or Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            [(ngModel)]="username"
+            placeholder="Enter your email or username"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <p class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <button type="submit" [disabled]="isLoading">
+          {{ isLoading ? 'Signing in...' : 'Sign In' }}
+        </button>
+
+        <p class="register-link">
+          New to CyberShield?
+          <a routerLink="/register">Create an account</a>
+        </p>
+
+      </form>
+    </div>
   </div>
-</div>
 
+</div>

@@ -1,0 +1,63 @@
+<section class="register-page">
+  <form class="register-card" (ngSubmit)="onRegister()" #registerForm="ngForm">
+    <h1>Create your CyberShield account</h1>
+    <p class="intro">Register with your email, username and password.</p>
+
+    <label for="email">Email address</label>
+    <input
+      id="email"
+      type="email"
+      name="email"
+      [(ngModel)]="email"
+      required
+      email
+      autocomplete="email"
+      placeholder="you@example.com"
+    />
+
+    <label for="username">Username</label>
+    <input
+      id="username"
+      type="text"
+      name="username"
+      [(ngModel)]="username"
+      required
+      autocomplete="username"
+      placeholder="Choose a username"
+    />
+
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      required
+      minlength="8"
+      autocomplete="new-password"
+      placeholder="At least 8 characters"
+    />
+
+    <label for="confirmPassword">Confirm password</label>
+    <input
+      id="confirmPassword"
+      type="password"
+      name="confirmPassword"
+      [(ngModel)]="confirmPassword"
+      required
+      autocomplete="new-password"
+      placeholder="Enter your password again"
+    />
+
+    <p class="message error" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="message success" *ngIf="successMessage">{{ successMessage }}</p>
+
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Creating account…' : 'Create account' }}
+    </button>
+
+    <p class="login-link">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+  </form>
+</section>

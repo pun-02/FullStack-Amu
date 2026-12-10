@@ -1,25 +1,182 @@
 
 <div class="dashboard-container">
 
-  <h1>CyberShield Dashboard</h1>
-  <p>Vulnerability Management Overview</p>
-
-  <div class="stats-container">
-
-    <div class="stat-card">
-      <h3>Total Vulnerabilities</h3>
-
-      <p *ngIf="isLoading">Loading...</p>
-
-      <h2 *ngIf="!isLoading && !errorMessage">
-        {{ vulnerabilityCount }}
-      </h2>
-
-      <p class="error-message" *ngIf="errorMessage">
-        {{ errorMessage }}
+  <!-- Dashboard Header -->
+  <header class="dashboard-header">
+    <div>
+      <p class="dashboard-eyebrow">CYBERSHIELD</p>
+      <h1>Dashboard</h1>
+      <p class="dashboard-subtitle">
+        Vulnerability management overview
       </p>
     </div>
 
+  <div class="dashboard-header-actions">
+
+    <a routerLink="/vulnerabilities" class="vulnerability-link">
+      View All Vulnerabilities
+    </a>
+
+    <div class="user-profile">
+      <div class="user-profile-details">
+        <span class="user-profile-name">{{ username }}</span>
+        
+      </div>
+    </div>
+
   </div>
+  </header>
+
+  <!-- Statistics Cards -->
+  <section class="stats-container" aria-label="Vulnerability summary">
+
+    <!-- Total Vulnerabilities -->
+    <article class="stat-card" [routerLink]="['/vulnerabilities']">
+      <div class="stat-card-heading">
+        <span class="stat-icon total-icon">
+          <span>🛡️</span>
+        </span>
+        <p class="stat-label">Total Vulnerabilities</p>
+      </div>
+      <p *ngIf="isLoading" class="stat-loading">
+        Loading...
+      </p>
+
+      <h2 *ngIf="!isLoading && !errorMessage" class="stat-value">
+        {{ vulnerabilityCount | number }}
+      </h2>
+
+      <p *ngIf="!isLoading && !errorMessage" class="stat-description">
+        Total records in the database
+      </p>
+
+      <p *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </p>
+    </article>
+
+    <!-- Critical Vulnerabilities -->
+<article
+  class="stat-card"
+  [routerLink]="['/vulnerabilities']"
+  [queryParams]="{ severity: 'CRITICAL' }">
+
+  <div class="stat-card-heading">
+    <span class="stat-icon critical-icon">🚨</span>
+    <p class="stat-label">Critical Vulnerabilities</p>
+  </div>
+
+  <p *ngIf="isLoading" class="stat-loading">Loading...</p>
+
+  <h2 *ngIf="!isLoading && !errorMessage" class="stat-value">
+    {{ criticalCount | number }}
+  </h2>
+
+  <p class="stat-description">Critical severity records</p>
+</article>
+
+<!-- High Vulnerabilities -->
+<article
+  class="stat-card"
+  [routerLink]="['/vulnerabilities']"
+  [queryParams]="{ severity: 'HIGH' }">
+
+  <div class="stat-card-heading">
+    <span class="stat-icon high-icon">⚠️</span>
+    <p class="stat-label">High Vulnerabilities</p>
+  </div>
+
+  <p *ngIf="isLoading" class="stat-loading">
+    Loading...
+  </p>
+
+  <h2 *ngIf="!isLoading && !errorMessage" class="stat-value">
+    {{ highCount | number }}
+  </h2>
+
+  <p class="stat-description">
+    High severity records
+  </p>
+</article>
+
+
+    <!-- Resolved Vulnerabilities -->
+<!-- Resolved Vulnerabilities -->
+  <article
+    class="stat-card"
+    [routerLink]="['/vulnerabilities']"
+    [queryParams]="{ resolution_status: 'RESOLVED' }">
+
+  <div class="stat-card-heading">
+    <span class="stat-icon resolved-icon">✅</span>
+    <p class="stat-label">Resolved Vulnerabilities</p>
+  </div>
+
+    <p *ngIf="isLoading" class="stat-loading">
+      Loading...
+    </p>
+
+    <h2 *ngIf="!isLoading && !errorMessage" class="stat-value">
+      {{ resolvedCount | number }}
+    </h2>
+
+    <p class="stat-description">
+      Successfully resolved records
+    </p>
+  </article>
+
+  </section>
+  <section class="severity-chart-card">
+  <h2>Severity Distribution</h2>
+  <p>Vulnerabilities by severity level</p>
+
+  <div class="severity-row">
+    <div class="severity-label">
+      <span>Critical</span>
+      <strong>{{ criticalCount }}</strong>
+    </div>
+    <div class="severity-track">
+      <div class="severity-fill critical-fill"
+           [style.width.%]="vulnerabilityCount ? (criticalCount / vulnerabilityCount) * 100 : 0">
+      </div>
+    </div>
+  </div>
+
+  <div class="severity-row">
+    <div class="severity-label">
+      <span>High</span>
+      <strong>{{ highCount }}</strong>
+    </div>
+    <div class="severity-track">
+      <div class="severity-fill high-fill"
+           [style.width.%]="vulnerabilityCount ? (highCount / vulnerabilityCount) * 100 : 0">
+      </div>
+    </div>
+  </div>
+
+  <div class="severity-row">
+    <div class="severity-label">
+      <span>Medium</span>
+      <strong>{{ mediumCount }}</strong>
+    </div>
+    <div class="severity-track">
+      <div class="severity-fill medium-fill"
+           [style.width.%]="vulnerabilityCount ? (mediumCount / vulnerabilityCount) * 100 : 0">
+      </div>
+    </div>
+  </div>
+
+  <div class="severity-row">
+    <div class="severity-label">
+      <span>Low</span>
+      <strong>{{ lowCount }}</strong>
+    </div>
+    <div class="severity-track">
+      <div class="severity-fill low-fill"
+           [style.width.%]="vulnerabilityCount ? (lowCount / vulnerabilityCount) * 100 : 0">
+      </div>
+    </div>
+  </div>
+</section>
 
 </div>

@@ -13,8 +13,6 @@ export interface AuthResponse {
 })
 export class Auth {
   private apiUrl = '/api/v1/auth';
-  private username = '';
-  private password = '';
 
   constructor(private http: HttpClient) {}
 
@@ -22,8 +20,6 @@ export class Auth {
     const formData = new FormData();
     formData.append('username', username);
     formData.append('password', password);
-    this.username = username;
-    this.password = password;
 
     return this.http.post<AuthResponse>(
       `${this.apiUrl}/login`,
@@ -31,6 +27,9 @@ export class Auth {
     ).pipe(
       tap(response => {
         localStorage.setItem('access_token', response.access_token);
+
+        sessionStorage.setItem('basic_username', username);
+        sessionStorage.setItem('basic_password', password);
       })
     );
   }
@@ -49,11 +48,17 @@ export class Auth {
   getToken(): string | null {
     return localStorage.getItem('access_token');
   }
+
   getBasicAuthHeader(): string {
-  return 'Basic ' + btoa(`${this.username}:${this.password}`);
- }
+    const username = sessionStorage.getItem('basic_username') || '';
+    const password = sessionStorage.getItem('basic_password') || '';
+
+    return 'Basic ' + btoa(`${username}:${password}`);
+  }
 
   logout(): void {
     localStorage.removeItem('access_token');
+    sessionStorage.removeItem('basic_username');
+    sessionStorage.removeItem('basic_password');
   }
 }
